@@ -1,0 +1,65 @@
+﻿@model DriveNow.MVC.Models.LocacaoViewModel
+
+@{
+    ViewData["Title"] = "Nova Locação";
+}
+
+<h1>Nova Locação</h1>
+
+@if (!string.IsNullOrEmpty(Model.MensagemSucesso))
+{
+    <div class="alert alert-success">
+        @Model.MensagemSucesso
+    </div>
+}
+
+@if (!string.IsNullOrEmpty(Model.MensagemErro))
+{
+    <div class="alert alert-danger">
+        @Model.MensagemErro
+    </div>
+}
+
+<form asp-action="Nova" method="post">
+    <div class="mb-3">
+        <label asp-for="ClienteId" class="form-label">Cliente</label>
+        <select asp-for="ClienteId" class="form-select">
+            <option value="">Selecione um cliente</option>
+            @foreach (var cliente in Model.Clientes)
+            {
+                <option value="@cliente.Id">@cliente.Nome</option>
+            }
+        </select>
+        <span asp-validation-for="ClienteId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="VeiculoId" class="form-label">Veículo</label>
+        <select asp-for="VeiculoId" class="form-select">
+            <option value="">Selecione um veículo</option>
+            @foreach (var veiculo in Model.Veiculos)
+            {
+                <option value="@veiculo.Id">@veiculo.Modelo - @veiculo.Placa</option>
+            }
+        </select>
+        <span asp-validation-for="VeiculoId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="DataRetirada" class="form-label">Data de Retirada</label>
+        <input asp-for="DataRetirada" class="form-control" />
+        <span asp-validation-for="DataRetirada" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="DataDevolucao" class="form-label">Data de Devolução</label>
+        <input asp-for="DataDevolucao" class="form-control" />
+        <span asp-validation-for="DataDevolucao" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Salvar Locação</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

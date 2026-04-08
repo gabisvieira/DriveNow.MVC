@@ -1,0 +1,69 @@
+﻿@model DriveNow.MVC.Models.LocacaoViewModel
+
+@{
+    ViewData["Title"] = "Nova Locação";
+}
+
+<div style="max-width: 700px; margin: 40px auto; background: white; padding: 30px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.12);">
+    <h1 style="text-align: center; margin-bottom: 30px; color: #0d6efd;">Nova Locação</h1>
+
+    @if (!string.IsNullOrEmpty(Model.MensagemSucesso))
+    {
+        <div style="background-color: #d1e7dd; color: #0f5132; padding: 12px; border-radius: 8px; margin-bottom: 20px;">
+            @Model.MensagemSucesso
+        </div>
+    }
+
+    @if (!string.IsNullOrEmpty(Model.MensagemErro))
+    {
+        <div style="background-color: #f8d7da; color: #842029; padding: 12px; border-radius: 8px; margin-bottom: 20px;">
+            @Model.MensagemErro
+        </div>
+    }
+
+    <form asp-action="Nova" method="post">
+        <div style="margin-bottom: 20px;">
+            <label asp-for="ClienteId" style="display: block; font-weight: bold; margin-bottom: 8px;">Cliente</label>
+            <select asp-for="ClienteId" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #ccc;">
+                <option value="">Selecione um cliente</option>
+                @foreach (var cliente in Model.Clientes)
+                {
+                    <option value="@cliente.Id">@cliente.Nome</option>
+                }
+            </select>
+            <span asp-validation-for="ClienteId" style="color: red;"></span>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label asp-for="VeiculoId" style="display: block; font-weight: bold; margin-bottom: 8px;">Veículo</label>
+            <select asp-for="VeiculoId" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #ccc;">
+                <option value="">Selecione um veículo</option>
+                @foreach (var veiculo in Model.Veiculos)
+                {
+                    <option value="@veiculo.Id">@veiculo.Modelo - @veiculo.Placa</option>
+                }
+            </select>
+            <span asp-validation-for="VeiculoId" style="color: red;"></span>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label asp-for="DataRetirada" style="display: block; font-weight: bold; margin-bottom: 8px;">Data de Retirada</label>
+            <input asp-for="DataRetirada" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #ccc;" />
+            <span asp-validation-for="DataRetirada" style="color: red;"></span>
+        </div>
+
+        <div style="margin-bottom: 25px;">
+            <label asp-for="DataDevolucao" style="display: block; font-weight: bold; margin-bottom: 8px;">Data de Devolução</label>
+            <input asp-for="DataDevolucao" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #ccc;" />
+            <span asp-validation-for="DataDevolucao" style="color: red;"></span>
+        </div>
+
+        <button type="submit" style="width: 100%; background-color: #0d6efd; color: white; border: none; padding: 12px; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer;">
+            Salvar Locação
+        </button>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
